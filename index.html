@@ -242,6 +242,32 @@ h3{font-size:1.3rem;}
 .gallery-grid a:nth-child(1),.gallery-grid a:nth-child(4){grid-row:span 2;}
 @media (max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);}.gallery-grid a:nth-child(1),.gallery-grid a:nth-child(4){grid-row:span 1;}}
 
+/* ---------- Books ---------- */
+.book-wrap{display:grid;grid-template-columns:0.55fr 1.45fr;gap:56px;align-items:center;}
+.book-cover-card{position:relative;}
+.book-cover-card img{width:100%;border-radius:var(--radius-card);box-shadow:var(--shadow-card);aspect-ratio:3/4;object-fit:cover;}
+.book-cover-placeholder{
+  width:100%;aspect-ratio:3/4;border-radius:var(--radius-card);box-shadow:var(--shadow-card);
+  background:linear-gradient(155deg, var(--color-ink) 0%, var(--color-primary) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 26px;
+  color:var(--color-white);
+}
+.book-cover-placeholder .bc-eyebrow{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-secondary-light);margin-bottom:18px;}
+.book-cover-placeholder .bc-title{font-family:var(--font-display);font-size:1.5rem;line-height:1.25;margin-bottom:18px;}
+.book-cover-placeholder .bc-author{font-size:0.85rem;color:rgba(246,244,238,0.75);}
+.book-author-badge{
+  position:absolute;bottom:-24px;left:-24px;background:var(--color-white);border-radius:50%;
+  padding:4px;box-shadow:var(--shadow-soft);
+}
+.book-author-badge img{width:74px;height:74px;border-radius:50%;object-fit:cover;aspect-ratio:1/1;box-shadow:none;}
+.book-copy h3{margin-bottom:6px;}
+.book-author-line{font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-secondary);margin-bottom:18px;}
+.book-desc{color:var(--color-text-soft);margin-bottom:22px;}
+.book-meta{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:28px;}
+.book-meta-item{font-size:0.86rem;color:var(--color-text-soft);}
+.book-meta-item strong{display:block;color:var(--color-ink);font-family:var(--font-display);font-size:1rem;}
+@media (max-width:860px){.book-wrap{grid-template-columns:1fr;}.book-cover-card{max-width:280px;margin:0 auto;}}
+
 /* ---------- Reviews ---------- */
 .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:64px;}
 .review-card{background:var(--color-white);border:1px solid var(--color-line);border-radius:var(--radius-card);padding:30px;}
@@ -441,7 +467,17 @@ footer{background:var(--color-ink);color:rgba(246,244,238,0.75);padding:80px 0 3
     </div>
   </section>
 
-  <section class="section-pad bg-alt" id="reviews">
+  <section class="section-pad bg-alt" id="books">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">From The Author</div>
+        <h2>Darrell's Book</h2>
+      </div>
+      <div class="book-wrap reveal" id="bookWrap"></div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="reviews">
     <div class="container">
       <div class="section-head center reveal">
         <div class="eyebrow">Client Reviews</div>
@@ -474,7 +510,7 @@ footer{background:var(--color-ink);color:rgba(246,244,238,0.75);padding:80px 0 3
     </div>
   </section>
 
-  <section class="section-pad" id="faq">
+  <section class="section-pad bg-alt" id="faq">
     <div class="container">
       <div class="section-head center reveal">
         <div class="eyebrow">FAQ</div>
@@ -484,7 +520,7 @@ footer{background:var(--color-ink);color:rgba(246,244,238,0.75);padding:80px 0 3
     </div>
   </section>
 
-  <section class="section-pad bg-alt" id="contact">
+  <section class="section-pad" id="contact">
     <div class="container">
       <div class="section-head center reveal">
         <div class="eyebrow">Get In Touch</div>
@@ -706,6 +742,24 @@ const IMAGES_CONFIG = {
 };
 
 /* ---------------------------------------------------------------
+   4b. BOOK_CONFIG — author's published book, shown in Books section
+   --------------------------------------------------------------- */
+const BOOK_CONFIG = {
+  title: "GOD GETS ALL THE GLORY IN MY STORY",
+  authorName: "Darrell Morris",
+  authorPhoto: "data:image/webp;base64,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",
+  coverUrl: "",
+  coverAlt: "Cover of GOD GETS ALL THE GLORY IN MY STORY by Darrell Morris",
+  description: "Darrell Morris has a story worth telling and one that you definitely want to hear. His harrowing story starts early from the way that he entered the world and transcends into years of chaos, confusion, and calamity. Darrell's life and the lessons he has learned will inspire you, educate you, and leave you yearning for more as he unveils a life that gives God all the glory in his story. A memoir of resilience and redemption from the same clinical social worker who leads L&D Impact Counseling.",
+  publisher: "Independently published",
+  publicationDate: "November 11, 2025",
+  pages: "145 pages",
+  isbn: "979-8273175778",
+  buyUrl: "https://www.amazon.com/dp/B0G27LGQDD",
+  buyButtonText: "Buy now on Amazon"
+};
+
+/* ---------------------------------------------------------------
    5. SEO_CONFIG — everything needed to render meta/OG/Twitter/schema
    --------------------------------------------------------------- */
 const SEO_CONFIG = {
@@ -813,6 +867,7 @@ const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Book", href: "#books" },
   { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#contact" }
 ];
@@ -925,12 +980,25 @@ function renderSchema(){
     "areaServed": SEO_CONFIG.local.serviceArea,
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Renovation Services",
+      "name": "Counseling Services",
       "itemListElement": SERVICES_DATA.map(s => ({
         "@type": "Offer",
         "itemOffered": { "@type": "Service", "name": s.title, "description": s.shortDescription }
       }))
     }
+  };
+
+  const bookSchema = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": BOOK_CONFIG.title,
+    "author": { "@type": "Person", "name": BOOK_CONFIG.authorName },
+    "description": BOOK_CONFIG.description,
+    "isbn": BOOK_CONFIG.isbn,
+    "numberOfPages": BOOK_CONFIG.pages.replace(/\D/g, ""),
+    "datePublished": BOOK_CONFIG.publicationDate,
+    "publisher": { "@type": "Organization", "name": BOOK_CONFIG.publisher },
+    "url": BOOK_CONFIG.buyUrl
   };
 
   const reviewSchema = {
@@ -961,7 +1029,7 @@ function renderSchema(){
     }))
   };
 
-  [localBusinessSchema, serviceSchema, reviewSchema, faqSchema].forEach(schema => {
+  [localBusinessSchema, serviceSchema, bookSchema, reviewSchema, faqSchema].forEach(schema => {
     const s = document.createElement("script");
     s.type = "application/ld+json";
     s.textContent = JSON.stringify(schema);
@@ -1083,6 +1151,35 @@ function renderGallery(){
   });
 }
 
+/* ---------- 7b. Books ---------- */
+function renderBooks(){
+  const wrap = document.getElementById("bookWrap");
+  const coverHtml = BOOK_CONFIG.coverUrl
+    ? `<img src="${BOOK_CONFIG.coverUrl}" alt="${BOOK_CONFIG.coverAlt}" loading="lazy">`
+    : `<div class="book-cover-placeholder">
+         <div class="bc-eyebrow">A Memoir</div>
+         <div class="bc-title">${BOOK_CONFIG.title}</div>
+         <div class="bc-author">${BOOK_CONFIG.authorName}</div>
+       </div>`;
+  wrap.innerHTML = `
+    <div class="book-cover-card">
+      ${coverHtml}
+      <div class="book-author-badge"><img src="${BOOK_CONFIG.authorPhoto}" alt="${BOOK_CONFIG.authorName}" loading="lazy"></div>
+    </div>
+    <div class="book-copy">
+      <h3>${BOOK_CONFIG.title}</h3>
+      <div class="book-author-line">By ${BOOK_CONFIG.authorName}</div>
+      <p class="book-desc">${BOOK_CONFIG.description}</p>
+      <div class="book-meta">
+        <div class="book-meta-item"><strong>${BOOK_CONFIG.pages}</strong>Length</div>
+        <div class="book-meta-item"><strong>${BOOK_CONFIG.publicationDate}</strong>Published</div>
+        <div class="book-meta-item"><strong>${BOOK_CONFIG.publisher}</strong>Publisher</div>
+        <div class="book-meta-item"><strong>${BOOK_CONFIG.isbn}</strong>ISBN-13</div>
+      </div>
+      <a class="btn btn-primary" href="${BOOK_CONFIG.buyUrl}" target="_blank" rel="noopener">${BOOK_CONFIG.buyButtonText}</a>
+    </div>`;
+}
+
 /* ---------- 8. Reviews ---------- */
 function renderReviews(){
   const grid = document.getElementById("reviewsGrid");
@@ -1164,7 +1261,7 @@ function renderContact(){
     socials.appendChild(a);
   });
 
-  const waMsg = encodeURIComponent(`Hi ${BUSINESS_CONFIG.name}, I'd like to ask about a renovation project.`);
+  const waMsg = encodeURIComponent(`Hi ${BUSINESS_CONFIG.name}, I'd like to ask about counseling services.`);
   const wa = document.getElementById("whatsappCta");
   wa.href = `https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=${waMsg}`;
   wa.innerHTML = `<span>&#128241;</span><span>Message us on WhatsApp</span>`;
@@ -1200,14 +1297,14 @@ function renderLegal(){
     <h3>Information we collect</h3>
     <p>We collect the details you submit through our contact and review forms, such as your name, email, phone number, and message content.</p>
     <h3>How we use it</h3>
-    <p>We use this information only to respond to inquiries, schedule estimates, and, with your permission, publish reviews on this site.</p>
+    <p>We use this information only to respond to inquiries, schedule consultations, and, with your permission, publish reviews on this site.</p>
     <h3>Contact</h3>
     <p>Questions about this policy can be sent to <a href="mailto:${BUSINESS_CONFIG.email}">${BUSINESS_CONFIG.email}</a>.</p>`;
 
   document.getElementById("termsBody").innerHTML = `
     <p>By using this website, you agree to the following terms.</p>
-    <h3>Estimates</h3>
-    <p>Estimates provided through this site or by phone are non-binding and subject to an in-person assessment.</p>
+    <h3>Consultations</h3>
+    <p>Consultations provided through this site or by phone are informational and subject to an in-person assessment before any care plan begins.</p>
     <h3>Content</h3>
     <p>All content on this site, including images and text, is the property of ${BUSINESS_CONFIG.name} unless otherwise noted.</p>
     <h3>Liability</h3>
@@ -1277,15 +1374,18 @@ function initChatbot(){
       awaitingContact = false;
       return `Thanks — I've noted that. Our team will reach out shortly. You can also call ${CHATBOT_CONFIG.businessInfo.phone} or email ${CHATBOT_CONFIG.businessInfo.email} directly.`;
     }
-    if (/service|offer|kitchen|bathroom|addition/.test(msg)){
+    if (/book|author|read/.test(msg)){
+      return `Darrell wrote "${BOOK_CONFIG.title}" — you can find it in the Book section above, with a link to buy it on Amazon.`;
+    }
+    if (/service|offer|counsel|therapy|veteran|military/.test(msg)){
       const names = CHATBOT_CONFIG.services.map(s => s.title).join(", ");
       return `We offer: ${names}. Ask me about any of these and I can share more detail.`;
     }
     if (/area|location|where|serve/.test(msg)){
       return `We serve ${SEO_CONFIG.local.serviceArea}.`;
     }
-    if (/estimate|quote|price|cost/.test(msg)){
-      return `Estimates are free with no obligation. The easiest way is the contact form below, or call ${CHATBOT_CONFIG.businessInfo.phone}. Would you like to leave your name and email so we can follow up?`;
+    if (/estimate|quote|price|cost|consultation/.test(msg)){
+      return `Consultations are easy to schedule with no obligation. The easiest way is the contact form below, or call ${CHATBOT_CONFIG.businessInfo.phone}. Would you like to leave your name and email so we can follow up?`;
     }
     if (/hour|open|time/.test(msg)){
       return CHATBOT_CONFIG.businessInfo.businessHours.map(h => `${h.day}: ${h.hours}`).join(" · ");
@@ -1336,6 +1436,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAbout();
   renderServices();
   renderGallery();
+  renderBooks();
   renderReviews();
   renderFAQ();
   renderContact();
